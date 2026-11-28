@@ -2,7 +2,7 @@
 
 一个面向应届生的静态信息页：只收录能在公开工商信息中核对得上、且招聘页面没有明显矛盾信号的常州本地公司。不做主观评价，不给推荐结论。
 
-**在线预览**：moyumoyu115.github.io/changzhou-companies/
+**在线预览**：https://moyumoyu115.github.io/changzhou-companies/
 
 ## 为什么做这个
 
