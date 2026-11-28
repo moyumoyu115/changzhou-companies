@@ -96,7 +96,9 @@ async function probe(url, keyword) {
   } catch (err) {
     const ms = Date.now() - started;
     const reason = err.name === "AbortError" ? "超时 25 秒" : err.message;
-    return { state: "dead", status: 0, ms, title: "", note: reason };
+    // 网络层失败（超时、连接被重置、DNS 解析失败）分不清是「链接挂了」还是「本机/机房网络问题」，
+    // 尤其 GitHub Actions 是海外 IP，国内站点经常连不上。这种情况记为无法判定，不算失效。
+    return { state: "unknown", status: 0, ms, title: "", note: `请求失败：${reason}` };
   } finally {
     clearTimeout(timer);
   }
