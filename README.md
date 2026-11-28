@@ -35,9 +35,15 @@
 
 ## 技术说明
 
-- 页面：单文件 `index.html`，原生 HTML/CSS，无框架、无构建步骤、无外部资源，断网可打开
-- 表格语义化：`<caption>` + `scope="col"`，窄屏横向滚动，附打印样式
+- 页面：单文件 `index.html`，原生 HTML/CSS/JavaScript，无框架、无构建步骤、无外部资源，断网可打开
+- 数据：内嵌在 `<script type="application/json" id="company-data">` 里，与展示结构分离；改数据只动这一段
+- 渲染：JS 读取数据后生成表格行，用 `textContent` 赋值，不拼接 HTML 字符串
+- 交互：公司名/岗位关键词搜索 + 平台下拉筛选，纯前端过滤，平台选项从数据自动生成
+- 无障碍：`<caption>`、`scope="col"`、可视隐藏的 `<label>`、结果数量 `aria-live`
+- 表格语义化：窄屏横向滚动，打印时隐藏筛选栏
 - 巡检脚本：`check-links.mjs`，Node 18+，零依赖，用原生 `fetch` 检查外链可达性
+
+选择内嵌 JSON 而非独立 `data.json`，是因为独立文件必须通过 `fetch` 读取，而 `file://` 协议下浏览器会拦截本地请求——双击打开会看到空表。内嵌方案保住了「双击即用」。
 
 ## 本地运行
 
@@ -68,12 +74,30 @@ Windows 下也可以双击 `run-check.bat`，日志追加到 `link-check.log`。
 
 ```
 .
-├── index.html          # 页面本体
+├── index.html          # 页面本体（样式 + 内嵌数据 + 渲染脚本）
 ├── check-links.mjs     # 外链巡检脚本
 ├── run-check.bat       # Windows 双击入口
 ├── README.md
 └── .gitignore
 ```
+
+## 怎么加一家公司
+
+只改 `index.html` 里 `#company-data` 那一段 JSON，追加一个对象：
+
+```json
+{
+  "name": "营业执照全称",
+  "insured": "23 人（2025 年报）",
+  "job": "岗位名",
+  "platform": "BOSS直聘",
+  "platformUrl": "https://…",
+  "businessUrl": "https://…",
+  "checkedAt": "2026-11-29"
+}
+```
+
+表格行、平台下拉选项、搜索范围都会自动跟着变，不用碰 HTML 结构。
 
 ## 已知限制
 
@@ -86,3 +110,4 @@ Windows 下也可以双击 `run-check.bat`，日志追加到 `link-check.log`。
 
 - 2026-11-28：完成 5 家公司数据录入，补齐工商信息外链
 - 2026-11-28：新增外链巡检脚本与页面巡检记录行
+- 2026-11-28：数据改为内嵌 JSON + JS 渲染，新增搜索与平台筛选
