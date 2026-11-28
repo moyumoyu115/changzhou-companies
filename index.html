@@ -162,10 +162,66 @@
 
     footer p { margin: 4px 0; }
 
+    /* ===== 筛选栏 ===== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #d9dde3;
+      border-radius: 6px;
+      padding: 7px 10px;
+      min-height: 36px;
+    }
+
+    .toolbar input { flex: 1 1 220px; min-width: 0; }
+
+    .toolbar input:focus,
+    .toolbar select:focus {
+      outline: 2px solid #cfe3da;
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    .toolbar .count {
+      margin: 0 0 0 auto;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 16px;
+    }
+
+    /* 只给读屏软件看的标签 */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     /* ===== 打印 ===== */
     @media print {
       body { padding: 0; font-size: 12px; }
       .criteria { background: none; }
+      .toolbar { display: none; }
       .table-region { overflow: visible; }
       a { text-decoration: none; }
     }
@@ -193,6 +249,22 @@
       </ul>
     </section>
 
+    <div class="toolbar">
+      <label class="visually-hidden" for="q">按公司名或岗位搜索</label>
+      <input id="q" type="search" placeholder="搜公司名 / 岗位…" autocomplete="off">
+
+      <label class="visually-hidden" for="platform">按平台筛选</label>
+      <select id="platform">
+        <option value="">全部平台</option>
+      </select>
+
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+
+    <noscript>
+      <p class="muted" style="margin-top:16px">本页表格由 JavaScript 渲染，请启用后查看。</p>
+    </noscript>
+
     <div class="table-region">
       <table>
         <caption>表内信息整理自公开渠道，点击公司名可查看工商原始信息；查询日期见末列。</caption>
@@ -205,63 +277,7 @@
             <th scope="col">查询日期</th>
           </tr>
         </thead>
-        <tbody>
-
-          <!-- ============================================================
-               下面是 5 家公司数据。填法：
-               1. 公司名：营业执照上的全称，可加 <a href="外链" target="_blank" rel="noopener"> 跳工商信息
-               2. 参保人数：写年报数字，可附年份，例：23 人（2024 年报）
-               3. 在招岗位：写岗位名，不要写评价
-               4. 平台来源：写平台名 + 岗位链接
-               5. 查询日期：YYYY-MM-DD
-               ============================================================ -->
-
-          <tr>
-            <!-- 第 1 家 -->
-            <td class="company"><a href="https://m.shuidi.cn/company-d1642dd244f294e8dff9fa3044c61b01.html" target="_blank" rel="noopener">江苏迪莫工业智能科技有限公司</a></td>
-            <td>23 人（2025 年报）</td>
-            <td>全栈Java开发实习生</td>
-            <td><a href="https://www.zhipin.com/gongsi/job/d603d2c85751907e03N82dm1FVA~.html" target="_blank" rel="noopener">boss直聘</a></td>
-            <td>2026-11-28</td>
-          </tr>
-
-          <tr>
-            <!-- 第 2 家 -->
-            <td class="company"><a href="https://m.shuidi.cn/company-315f1e6252fa4c9c4b4a2fd9aad2f501.html" target="_blank" rel="noopener">江苏西仓智能科技有限公司</a></td>
-            <td>28 人（2025 年报）</td>
-            <td>安卓app原生开发</td>
-            <td><a href="https://www.zhipin.com/web/geek/jobs?query=%E6%B1%9F%E8%8B%8F%E8%A5%BF%E4%BB%93%E6%99%BA%E8%83%BD%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&city=101191100&industry=&position=" target="_blank" rel="noopener">boss直聘</a></td>
-            <td>2026-11-28</td>
-          </tr>
-
-          <tr>
-            <!-- 第 3 家 -->
-            <td class="company"><a href="https://m.shuidi.cn/company-74fe6715364479b50c8cfccb2d70a501.html" target="_blank" rel="noopener">巢爱我（常州）技术有限公司</a></td>
-            <td>13 人（2025 年报）</td>
-            <td>网页设计/平面设计</td>
-            <td><a href="https://www.zhaopin.com/companydetail/CZL1281262200.htm" target="_blank" rel="noopener">智联招聘</a></td>
-            <td>2026-11-28</td>
-          </tr>
-
-          <tr>
-            <!-- 第 4 家 -->
-            <td class="company"><a href="https://m.shuidi.cn/company-4475203fdc7415fd6bd387c17224d4f7.html" target="_blank" rel="noopener">江苏金旺智能科技有限公司</a></td>
-            <td>443 人（2025 年报）</td>
-            <td>应用开发实习生</td>
-            <td><a href="https://xiaoyuan.zhaopin.com/job/CC406965980J40911284305?refcode=4430&srccode=443001&jobSourceType=1&actionid=3c1fa1b1-665d-4cf1-b5c2-420cd33cdd89"target="_blank" rel="noopener">智联招聘</a></td>
-            <td>2026-11-28</td>
-          </tr>
-
-          <tr>
-            <!-- 第 5 家 -->
-            <td class="company"><a href="https://www.tianyancha.com/company/2329390812" target="_blank" rel="noopener">常州科腾纺织品有限公司</a></td>
-            <td>21 人（2025 年报）</td>
-            <td>人工智能实习生</td>
-            <td><a href="https://www.zhaopin.com/companydetail/CZ338958620.htm" target="_blank" rel="noopener">智联招聘</a></td>
-            <td>2026-11-28</td>
-          </tr>
-
-        </tbody>
+        <tbody id="company-rows"></tbody>
       </table>
     </div>
 
@@ -271,10 +287,150 @@
       <p>本页仅整理公开信息，不含主观评价、排序或推荐；不收录未通过初筛的公司。</p>
       <p>整理人：本人手动核对录入 · 最近更新：2026-11-28</p>
       <!-- CHECK:START -->
-      <p>链接巡检：2026-11-28 17:11 · 正常 6，失效 0，无法判定 4</p>
+      <p>链接巡检：2026-11-28 17:33 · 正常 6，失效 0，无法判定 4</p>
       <!-- CHECK:END -->
     </footer>
 
   </div>
+<script type="application/json" id="company-data">
+[
+  {
+    "name": "江苏迪莫工业智能科技有限公司",
+    "insured": "23 人（2025 年报）",
+    "job": "全栈Java开发实习生",
+    "platform": "BOSS直聘",
+    "platformUrl": "https://www.zhipin.com/gongsi/job/d603d2c85751907e03N82dm1FVA~.html",
+    "businessUrl": "https://m.shuidi.cn/company-d1642dd244f294e8dff9fa3044c61b01.html",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "name": "江苏西仓智能科技有限公司",
+    "insured": "28 人（2025 年报）",
+    "job": "安卓app原生开发",
+    "platform": "BOSS直聘",
+    "platformUrl": "https://www.zhipin.com/web/geek/jobs?query=%E6%B1%9F%E8%8B%8F%E8%A5%BF%E4%BB%93%E6%99%BA%E8%83%BD%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&city=101191100",
+    "businessUrl": "https://m.shuidi.cn/company-315f1e6252fa4c9c4b4a2fd9aad2f501.html",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "name": "巢爱我（常州）技术有限公司",
+    "insured": "13 人（2025 年报）",
+    "job": "网页设计/平面设计",
+    "platform": "智联招聘",
+    "platformUrl": "https://www.zhaopin.com/companydetail/CZL1281262200.htm",
+    "businessUrl": "https://m.shuidi.cn/company-74fe6715364479b50c8cfccb2d70a501.html",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "name": "江苏金旺智能科技有限公司",
+    "insured": "443 人（2025 年报）",
+    "job": "应用开发实习生",
+    "platform": "智联招聘",
+    "platformUrl": "https://xiaoyuan.zhaopin.com/job/CC406965980J40911284305?refcode=4430&srccode=443001&jobSourceType=1",
+    "businessUrl": "https://m.shuidi.cn/company-4475203fdc7415fd6bd387c17224d4f7.html",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "name": "常州科腾纺织品有限公司",
+    "insured": "21 人（2025 年报）",
+    "job": "人工智能实习生",
+    "platform": "智联招聘",
+    "platformUrl": "https://www.zhaopin.com/companydetail/CZ338958620.htm",
+    "businessUrl": "https://www.tianyancha.com/company/2329390812",
+    "checkedAt": "2026-11-28"
+  }
+]
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var rows = JSON.parse(document.getElementById("company-data").textContent);
+      var tbody = document.getElementById("company-rows");
+      var search = document.getElementById("q");
+      var platform = document.getElementById("platform");
+      var count = document.getElementById("count");
+
+      // 用 textContent 赋值，不拼接 HTML 字符串
+      function cell(text, className) {
+        var td = document.createElement("td");
+        if (className) td.className = className;
+        td.textContent = text;
+        return td;
+      }
+
+      function linkCell(text, href, className) {
+        var td = cell("", className);
+        var a = document.createElement("a");
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = text;
+        td.append(a);
+        return td;
+      }
+
+      function render(list) {
+        tbody.replaceChildren();
+
+        if (list.length === 0) {
+          var tr = document.createElement("tr");
+          var td = cell("没有匹配的公司，试试换个关键词。", "empty");
+          td.colSpan = 5;
+          tr.append(td);
+          tbody.append(tr);
+        } else {
+          for (var i = 0; i < list.length; i++) {
+            var row = list[i];
+            var tr = document.createElement("tr");
+            tr.append(
+              linkCell(row.name, row.businessUrl, "company"),
+              cell(row.insured),
+              cell(row.job),
+              linkCell(row.platform, row.platformUrl),
+              cell(row.checkedAt)
+            );
+            tbody.append(tr);
+          }
+        }
+
+        count.textContent =
+          list.length === rows.length
+            ? "共 " + rows.length + " 家"
+            : "显示 " + list.length + " / " + rows.length + " 家";
+      }
+
+      function apply() {
+        var q = search.value.trim().toLowerCase();
+        var p = platform.value;
+
+        render(
+          rows.filter(function (row) {
+            var hitQuery = !q || (row.name + " " + row.job).toLowerCase().indexOf(q) !== -1;
+            var hitPlatform = !p || row.platform === p;
+            return hitQuery && hitPlatform;
+          })
+        );
+      }
+
+      // 平台选项从数据里生成，避免手写选项和数据脱节
+      var platforms = [];
+      rows.forEach(function (row) {
+        if (platforms.indexOf(row.platform) === -1) platforms.push(row.platform);
+      });
+      platforms.forEach(function (name) {
+        var option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        platform.append(option);
+      });
+
+      search.addEventListener("input", apply);
+      platform.addEventListener("change", apply);
+
+      render(rows);
+    })();
+  </script>
 </body>
 </html>

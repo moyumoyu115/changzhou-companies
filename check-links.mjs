@@ -37,25 +37,18 @@ function coreName(full) {
     .slice(0, 2);
 }
 
-/** 从 HTML 里抠出每一行的公司名、岗位名和外链 */
-function parseRows(html) {
-  const rows = [];
-  const rowRe = /<tr>([\s\S]*?)<\/tr>/g;
-  let m;
-  while ((m = rowRe.exec(html))) {
-    const row = m[1];
-    if (row.includes("<th")) continue;
-    const tds = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((x) => x[1]);
-    if (tds.length < 5) continue;
-    const text = (s) => s.replace(/<[^>]+>/g, "").trim();
-    rows.push({
-      company: text(tds[0]),
-      job: text(tds[2]),
-      platform: text(tds[3]),
-      links: [...row.matchAll(/href="([^"]+)"/g)].map((x) => x[1]),
-    });
-  }
-  return rows;
+/** 从页面内嵌的 JSON 数据块里取出公司名与外链 */
+function parseCompanies(html) {
+  const block = html.match(
+    /<script type="application\/json" id="company-data">([\s\S]*?)<\/script>/
+  );
+  if (!block) throw new Error("没有找到内嵌数据块 #company-data，页面结构可能变了");
+  return JSON.parse(block[1]).map((item) => ({
+    company: item.name,
+    job: item.job,
+    platform: item.platform,
+    links: [item.businessUrl, item.platformUrl].filter(Boolean),
+  }));
 }
 
 async function probe(url, keyword) {
@@ -119,7 +112,7 @@ function fmt(ts) {
 }
 
 const html = await readFile(PAGE, "utf8");
-const rows = parseRows(html);
+const rows = parseCompanies(html);
 const results = [];
 
 for (const row of rows) {
