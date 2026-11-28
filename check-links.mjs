@@ -149,10 +149,14 @@ await writeFile(
 );
 
 // 更新页面底部的巡检行（不动「查询日期」，那是你人工核对的日期）
+//
+// 页面上只交代两件确定的事：哪一天巡检过，以及有没有链接真的失效。
+// 「无法判定」是脚本的能力边界（对方要求登录、内容靠 JS 渲染），
+// 不该印在给读者看的页面上；完整三态结果留在 link-status.json 和 Actions 日志里。
+const deadTotal = count("dead");
 const line =
-  `<p>链接巡检：${now.date} ${now.time} · ` +
-  `正常 ${count("ok")}，失效 ${count("dead")}，无法判定 ${count("unknown")}` +
-  (count("none") ? `，未配置 ${count("none")}` : "") +
+  `<p>链接巡检：${now.date}` +
+  (deadTotal ? ` · ${deadTotal} 条链接已失效` : "") +
   `</p>`;
 const marker = /<!-- CHECK:START -->[\s\S]*?<!-- CHECK:END -->/;
 if (marker.test(html)) {
