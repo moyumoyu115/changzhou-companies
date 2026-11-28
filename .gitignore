@@ -1,0 +1,16 @@
+# 依赖产物
+node_modules/
+
+# 巡检日志与结果（每次运行自动生成）
+*.log
+link-status.json
+
+# 旧版本备份
+.archive/
+*.bak
+*.bak2
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

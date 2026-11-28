@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常州 · 通过初筛的公司清单</title>
+  <meta name="description" content="基于公开工商信息与招聘平台公开页面整理的常州本地公司清单，仅呈现通过初筛的公司，不做主观评价。">
+  <style>
+    /* ===== 基础排版 ===== */
+    :root {
+      --ink: #1f2328;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --bg: #ffffff;
+      --soft: #fafafa;
+      --accent: #1a6b4f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 56px 20px 80px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* ===== 页头 ===== */
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: .12em;
+      color: var(--accent);
+      border: 1px solid #d6e6df;
+      background: #f2f8f5;
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.4;
+      margin: 0 0 12px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* ===== 筛选口径 ===== */
+    .criteria {
+      margin: 28px 0 0;
+      padding: 16px 18px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #4b5563;
+    }
+
+    .criteria strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .criteria ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .criteria li { margin: 2px 0; }
+
+    /* ===== 表格 ===== */
+    .table-region {
+      margin-top: 32px;
+      overflow-x: auto;          /* 窄屏时可横向滚动，不挤坏版面 */
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    caption {
+      caption-side: top;
+      text-align: left;
+      padding: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--soft);
+      font-weight: 600;
+      font-size: 13px;
+      color: #374151;
+      white-space: nowrap;
+      border-bottom: 1px solid #d9dde3;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* 列宽：公司名宽一些，日期不换行 */
+    th:nth-child(1), td:nth-child(1) { width: 26%; }
+    th:nth-child(2), td:nth-child(2) { width: 12%; }
+    th:nth-child(3), td:nth-child(3) { width: 26%; }
+    th:nth-child(4), td:nth-child(4) { width: 20%; }
+    th:nth-child(5), td:nth-child(5) { width: 16%; white-space: nowrap; }
+
+    .company { font-weight: 600; }
+
+    .muted { color: var(--muted); }
+
+
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: #c9cdd4;
+      text-underline-offset: 3px;
+    }
+
+    a:hover { text-decoration-color: var(--ink); }
+
+    /* ===== 页脚 ===== */
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    footer p { margin: 4px 0; }
+
+    /* ===== 打印 ===== */
+    @media print {
+      body { padding: 0; font-size: 12px; }
+      .criteria { background: none; }
+      .table-region { overflow: visible; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <span class="eyebrow">常州 · 本地</span>
+      <h1>通过公开信息初筛的公司清单</h1>
+      <p class="lede">
+        面向应届生求职，只收录在公开工商信息与招聘页面中<b>未发现明显矛盾</b>的常州本地公司。
+        本页不排序、不评分、不给推荐结论，只把可核对的原始信息集中呈现，判断留给读者。
+      </p>
+    </header>
+
+    <section class="criteria">
+      <strong>收录口径（全部满足才收录）</strong>
+      <ul>
+        <li>工商年报参保人数为十人及以上，且与在招规模不矛盾；</li>
+        <li>有实缴资本记录，成立时间与经营范围变更可解释；</li>
+        <li>在招岗位与经营范围一致，职责描述具体，非以销售岗为主；</li>
+        <li>信息均可回溯到公开来源，查询日期随行标注。</li>
+      </ul>
+    </section>
+
+    <div class="table-region">
+      <table>
+        <caption>表内信息整理自公开渠道，点击公司名可查看工商原始信息；查询日期见末列。</caption>
+        <thead>
+          <tr>
+            <th scope="col">公司名</th>
+            <th scope="col">参保人数</th>
+            <th scope="col">在招岗位</th>
+            <th scope="col">平台来源</th>
+            <th scope="col">查询日期</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- ============================================================
+               下面是 5 家公司数据。填法：
+               1. 公司名：营业执照上的全称，可加 <a href="外链" target="_blank" rel="noopener"> 跳工商信息
+               2. 参保人数：写年报数字，可附年份，例：23 人（2024 年报）
+               3. 在招岗位：写岗位名，不要写评价
+               4. 平台来源：写平台名 + 岗位链接
+               5. 查询日期：YYYY-MM-DD
+               ============================================================ -->
+
+          <tr>
+            <!-- 第 1 家 -->
+            <td class="company"><a href="https://m.shuidi.cn/company-d1642dd244f294e8dff9fa3044c61b01.html" target="_blank" rel="noopener">江苏迪莫工业智能科技有限公司</a></td>
+            <td>23 人（2025 年报）</td>
+            <td>全栈Java开发实习生</td>
+            <td><a href="https://www.zhipin.com/gongsi/job/d603d2c85751907e03N82dm1FVA~.html" target="_blank" rel="noopener">boss直聘</a></td>
+            <td>2026-11-28</td>
+          </tr>
+
+          <tr>
+            <!-- 第 2 家 -->
+            <td class="company"><a href="https://m.shuidi.cn/company-315f1e6252fa4c9c4b4a2fd9aad2f501.html" target="_blank" rel="noopener">江苏西仓智能科技有限公司</a></td>
+            <td>28 人（2025 年报）</td>
+            <td>安卓app原生开发</td>
+            <td><a href="https://www.zhipin.com/web/geek/jobs?query=%E6%B1%9F%E8%8B%8F%E8%A5%BF%E4%BB%93%E6%99%BA%E8%83%BD%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&city=101191100&industry=&position=" target="_blank" rel="noopener">boss直聘</a></td>
+            <td>2026-11-28</td>
+          </tr>
+
+          <tr>
+            <!-- 第 3 家 -->
+            <td class="company"><a href="https://m.shuidi.cn/company-74fe6715364479b50c8cfccb2d70a501.html" target="_blank" rel="noopener">巢爱我（常州）技术有限公司</a></td>
+            <td>13 人（2025 年报）</td>
+            <td>网页设计/平面设计</td>
+            <td><a href="https://www.zhaopin.com/companydetail/CZL1281262200.htm" target="_blank" rel="noopener">智联招聘</a></td>
+            <td>2026-11-28</td>
+          </tr>
+
+          <tr>
+            <!-- 第 4 家 -->
+            <td class="company"><a href="https://m.shuidi.cn/company-4475203fdc7415fd6bd387c17224d4f7.html" target="_blank" rel="noopener">江苏金旺智能科技有限公司</a></td>
+            <td>443 人（2025 年报）</td>
+            <td>应用开发实习生</td>
+            <td><a href="https://xiaoyuan.zhaopin.com/job/CC406965980J40911284305?refcode=4430&srccode=443001&jobSourceType=1&actionid=3c1fa1b1-665d-4cf1-b5c2-420cd33cdd89"target="_blank" rel="noopener">智联招聘</a></td>
+            <td>2026-11-28</td>
+          </tr>
+
+          <tr>
+            <!-- 第 5 家 -->
+            <td class="company"><a href="https://www.tianyancha.com/company/2329390812" target="_blank" rel="noopener">常州科腾纺织品有限公司</a></td>
+            <td>21 人（2025 年报）</td>
+            <td>人工智能实习生</td>
+            <td><a href="https://www.zhaopin.com/companydetail/CZ338958620.htm" target="_blank" rel="noopener">智联招聘</a></td>
+            <td>2026-11-28</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+
+    <footer>
+      <p>数据来源：国家企业信用信息公示系统（企业年报）、招聘平台公开页面。</p>
+      <p>本页仅整理公开信息，不含主观评价、排序或推荐；不收录未通过初筛的公司。</p>
+      <p>整理人：本人手动核对录入 · 最近更新：2026-11-28</p>
+      <!-- CHECK:START -->
+      <p>链接巡检：2026-11-28 17:11 · 正常 6，失效 0，无法判定 4</p>
+      <!-- CHECK:END -->
+    </footer>
+
+  </div>
+</body>
+</html>
